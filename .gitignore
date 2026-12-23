@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+data/physiolens.db
+data/sessions/
+data/reports/
+output_cards/
+feedback/node_modules/
+feedback/.env

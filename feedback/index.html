@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhysioLens – Feedback</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="page-wrap">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="brand">
+          <svg class="brand-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="19" stroke="#4F8EF7" stroke-width="2"/>
+            <circle cx="20" cy="20" r="10" stroke="#4F8EF7" stroke-width="2"/>
+            <circle cx="20" cy="20" r="3" fill="#4F8EF7"/>
+            <line x1="1" y1="20" x2="10" y2="20" stroke="#4F8EF7" stroke-width="2"/>
+            <line x1="30" y1="20" x2="39" y2="20" stroke="#4F8EF7" stroke-width="2"/>
+          </svg>
+          <span class="brand-name">PhysioLens</span>
+        </div>
+        <p class="header-tagline">Real-time physiological monitoring</p>
+      </div>
+    </header>
+
+    <!-- Main card -->
+    <main class="main">
+      <div class="card" id="formCard">
+
+        <div class="card-header">
+          <h1 class="card-title">Share Your Feedback</h1>
+          <p class="card-subtitle">Your experience helps us improve PhysioLens for everyone.</p>
+        </div>
+
+        <form id="feedbackForm" novalidate>
+
+          <!-- Row 1 -->
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label for="fullName">Full Name <span class="req">*</span></label>
+              <input type="text" id="fullName" name="fullName" placeholder="Jane Smith" autocomplete="name" required />
+              <span class="error-msg" id="err-fullName"></span>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="jane@example.com" autocomplete="email" />
+              <span class="error-msg" id="err-email"></span>
+            </div>
+          </div>
+
+          <!-- Rating -->
+          <div class="form-group">
+            <label>Overall Rating <span class="req">*</span></label>
+            <div class="star-group" id="starGroup" role="group" aria-label="Rating">
+              <button type="button" class="star" data-value="1" aria-label="1 star">&#9733;</button>
+              <button type="button" class="star" data-value="2" aria-label="2 stars">&#9733;</button>
+              <button type="button" class="star" data-value="3" aria-label="3 stars">&#9733;</button>
+              <button type="button" class="star" data-value="4" aria-label="4 stars">&#9733;</button>
+              <button type="button" class="star" data-value="5" aria-label="5 stars">&#9733;</button>
+            </div>
+            <input type="hidden" id="rating" name="rating" value="" />
+            <span class="error-msg" id="err-rating"></span>
+          </div>
+
+          <!-- Category -->
+          <div class="form-group">
+            <label for="category">Feedback Category <span class="req">*</span></label>
+            <div class="select-wrap">
+              <select id="category" name="category" required>
+                <option value="" disabled selected>Select a category…</option>
+                <option value="UI">User Interface</option>
+                <option value="Accuracy">Measurement Accuracy</option>
+                <option value="Performance">Performance &amp; Speed</option>
+                <option value="Features">Features &amp; Functionality</option>
+                <option value="General">General Experience</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <span class="error-msg" id="err-category"></span>
+          </div>
+
+          <!-- Comments -->
+          <div class="form-group">
+            <label for="comments">Comments</label>
+            <textarea id="comments" name="comments" rows="4"
+              placeholder="Tell us what you liked, what could be improved, or anything else on your mind…"
+              maxlength="1000"></textarea>
+            <span class="char-count"><span id="charCount">0</span> / 1000</span>
+          </div>
+
+          <!-- Recommend -->
+          <div class="form-group recommend-group">
+            <span class="recommend-label">Would you recommend PhysioLens?</span>
+            <div class="toggle-wrap">
+              <label class="toggle">
+                <input type="checkbox" id="wouldRecommend" name="wouldRecommend" checked />
+                <span class="slider"></span>
+              </label>
+              <span class="toggle-text" id="toggleText">Yes</span>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <span class="btn-text">Submit Feedback</span>
+            <span class="btn-loader" hidden>
+              <svg class="spin" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="rgba(255,255,255,0.3)" stroke-width="3"/>
+                <path d="M12 2a10 10 0 0 1 10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              Submitting…
+            </span>
+          </button>
+
+        </form>
+      </div>
+
+      <!-- Success state -->
+      <div class="card success-card" id="successCard" hidden>
+        <div class="success-icon" aria-hidden="true">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" stroke="#4F8EF7" stroke-width="3"/>
+            <path d="M18 30l8 8 16-16" stroke="#4F8EF7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 class="success-title">Thank you!</h2>
+        <p class="success-msg">Your feedback has been recorded. We appreciate you taking the time to help us improve PhysioLens.</p>
+        <button class="btn-reset" id="resetBtn">Submit another response</button>
+      </div>
+
+    </main>
+
+    <footer class="footer">
+      &copy; 2026 PhysioLens &nbsp;·&nbsp; All rights reserved
+    </footer>
+
+  </div>
+
+  <script src="form.js"></script>
+</body>
+</html>
